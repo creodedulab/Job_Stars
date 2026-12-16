@@ -71,23 +71,35 @@ canvas.addEventListener('pointerup',e=>{
   if(x>=0&&x<1280&&y>=0&&y<720&&taps.length<3)taps.push(y*1280+x);
 });
 // Bound the backing buffer on high-DPI screens, preserving CSS and touch coordinates.
-const lite=new URLSearchParams(location.search).get('lite')==='1';
+// Only keep a local quality tier. No renderer identifier is stored or sent.
+const lowGPU=(()=>{
+  const probe=document.createElement('canvas');
+  const gl=probe.getContext('webgl2',{powerPreference:'high-performance'});
+  if(!gl)return true;
+  const info=gl.getExtension('WEBGL_debug_renderer_info');
+  const cpu=info && /SwiftShader|Microsoft Basic Render|\bWARP\b|llvmpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !!cpu;
+})();
+const options=new URLSearchParams(location.search);
+const smallDevice=navigator.maxTouchPoints>0 && ((navigator.deviceMemory||8)<=4 || (navigator.hardwareConcurrency||8)<=4);
+const lite=options.has('lite')?options.get('lite')==='1':lowGPU||smallDevice;
 const quality=byId('quality');
 quality.textContent=lite?'기본 화질로 전환':'경량 모드로 전환';
 quality.title='화질을 바꾸고 게임을 다시 불러옵니다';
 quality.onclick=()=>{
   const url=new URL(location.href);
-  if(lite)url.searchParams.delete('lite');else url.searchParams.set('lite','1');
+  url.searchParams.set('lite',lite?'0':'1');
   location.replace(url.href);
 };
-const cap=lite?854:navigator.maxTouchPoints?1152:1440;
+const cap=lite?(lowGPU?672:800):navigator.maxTouchPoints?1088:1360;
 const initialWidth=navigator.maxTouchPoints && innerHeight>innerWidth ? Math.min(innerHeight,innerWidth*16/9) : canvas.getBoundingClientRect().width||1280;
 const config={
-  dataUrl:'./Build/738f4581eba12df9cd41133462d1c39d.data',
-  frameworkUrl:'./Build/9dc64af9658c80c4d0ae67a46dc14cf2.framework.js',
-  codeUrl:'./Build/02c336574d5c76d61d949b1e4f3a5581.wasm',
+  dataUrl:'./Build/8eff8ceeb3aa3c40e0da4e8768ceb114.data',
+  frameworkUrl:'./Build/b979931acb8db49341a4514b4e43941d.framework.js',
+  codeUrl:'./Build/393b2996f72bd460ba9818bf144b2562.wasm',
   streamingAssetsUrl:'./StreamingAssets',
-  companyName:'Job Stars', productVersion:'0.7.0',
+  companyName:'Job Stars', productVersion:'0.8.0',
   productName:'잡스타즈',
   devicePixelRatio:Math.min(window.devicePixelRatio||1,lite?1:1.5,cap/initialWidth),
   webglContextAttributes:{antialias:false,powerPreference:lite?'default':'high-performance'}
@@ -115,7 +127,7 @@ if(document.fullscreenEnabled && root.requestFullscreen){
   };
 }
 const loader=document.createElement('script');
-loader.src='./Build/eb97210a37b5341d5edd328dc41d7ae2.loader.js';
+loader.src='./Build/d8d8ff1ee32b426ec4d958d7221ec2e5.loader.js';
 loader.onerror=failed;
 loader.onload=async()=>{
   try{
@@ -131,4 +143,3 @@ document.body.appendChild(loader);
 </script>
 </body>
 </html>
-
