@@ -83,11 +83,11 @@ quality.onclick=()=>{
 const cap=lite?854:navigator.maxTouchPoints?1152:1440;
 const initialWidth=navigator.maxTouchPoints && innerHeight>innerWidth ? Math.min(innerHeight,innerWidth*16/9) : canvas.getBoundingClientRect().width||1280;
 const config={
-  dataUrl:'./Build/763c93edce89418e0e8038c3cbbb5073.data',
+  dataUrl:'./Build/738f4581eba12df9cd41133462d1c39d.data',
   frameworkUrl:'./Build/9dc64af9658c80c4d0ae67a46dc14cf2.framework.js',
-  codeUrl:'./Build/9e5a379ae2a320baeb7f0260440be38a.wasm',
+  codeUrl:'./Build/02c336574d5c76d61d949b1e4f3a5581.wasm',
   streamingAssetsUrl:'./StreamingAssets',
-  companyName:'Job Stars', productVersion:'0.6.0',
+  companyName:'Job Stars', productVersion:'0.7.0',
   productName:'잡스타즈',
   devicePixelRatio:Math.min(window.devicePixelRatio||1,lite?1:1.5,cap/initialWidth),
   webglContextAttributes:{antialias:false,powerPreference:lite?'default':'high-performance'}
@@ -115,7 +115,7 @@ if(document.fullscreenEnabled && root.requestFullscreen){
   };
 }
 const loader=document.createElement('script');
-loader.src='./Build/b13976eeafdd5e1803fbfaa39f5b3610.loader.js';
+loader.src='./Build/eb97210a37b5341d5edd328dc41d7ae2.loader.js';
 loader.onerror=failed;
 loader.onload=async()=>{
   try{
@@ -131,3 +131,4 @@ document.body.appendChild(loader);
 </script>
 </body>
 </html>
+
